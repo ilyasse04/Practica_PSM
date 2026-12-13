@@ -18,6 +18,18 @@ public class JuegoAhorcado {
         }
     }
 
+    public boolean intentarLetra(char letra) {
+        char letraMayus = Character.toUpperCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letraMayus) {
+                progreso[i] = letraMayus;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
+
     public String getProgresoFormateado() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < progreso.length; i++) {
