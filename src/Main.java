@@ -7,7 +7,7 @@ public class Main {
 
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
 
-        while (juego.getIntentosFallidos() < JuegoAhorcado.MAX_INTENTOS) {
+        while (!juego.haTerminado()) {
             System.out.println("\n" + juego.dibujarAhorcado());
             System.out.println("Palabra: " + juego.getProgresoFormateado());
             System.out.println("Errores (" + juego.getIntentosFallidos() + "/" + JuegoAhorcado.MAX_INTENTOS + "): " + juego.getLetrasFalladas());
@@ -27,6 +27,14 @@ public class Main {
         }
 
         System.out.println("\n" + juego.dibujarAhorcado());
+        System.out.println("Palabra: " + juego.getProgresoFormateado());
+
+        if (juego.estaGanado()) {
+            System.out.println("VICTORIA. Has adivinado la palabra: " + juego.getPalabraSecreta());
+        } else {
+            System.out.println("DERROTA. Has agotado los " + JuegoAhorcado.MAX_INTENTOS + " intentos. La palabra era: " + juego.getPalabraSecreta());
+        }
+
         scanner.close();
     }
 }

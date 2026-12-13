@@ -84,4 +84,21 @@ public class JuegoAhorcado {
     public String getPalabraSecreta() {
         return palabraSecreta;
     }
+
+    public boolean estaGanado() {
+        for (char c : progreso) {
+            if (c == '_') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean estaPerdido() {
+        return intentosFallidos >= MAX_INTENTOS;
+    }
+
+    public boolean haTerminado() {
+        return estaGanado() || estaPerdido();
+    }
 }
