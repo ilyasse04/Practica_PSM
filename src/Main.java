@@ -7,8 +7,10 @@ public class Main {
 
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
 
-        for (int turno = 0; turno < 5; turno++) {
-            System.out.println("\nPalabra: " + juego.getProgresoFormateado());
+        while (juego.getIntentosFallidos() < JuegoAhorcado.MAX_INTENTOS) {
+            System.out.println("\n" + juego.dibujarAhorcado());
+            System.out.println("Palabra: " + juego.getProgresoFormateado());
+            System.out.println("Errores (" + juego.getIntentosFallidos() + "/" + JuegoAhorcado.MAX_INTENTOS + "): " + juego.getLetrasFalladas());
             System.out.print("Introduce una letra: ");
             String entrada = scanner.nextLine().trim();
 
@@ -18,13 +20,13 @@ public class Main {
             }
 
             if (juego.intentarLetra(entrada.charAt(0))) {
-                System.out.println("Acierto.");
+                System.out.println("Letra acertada.");
             } else {
-                System.out.println("Fallo.");
+                System.out.println("Letra incorrecta. Intentos restantes: " + juego.getIntentosRestantes());
             }
         }
 
-        System.out.println("Progreso final de prueba: " + juego.getProgresoFormateado());
+        System.out.println("\n" + juego.dibujarAhorcado());
         scanner.close();
     }
 }
