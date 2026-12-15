@@ -24,23 +24,44 @@ public class ModoDosJugadores {
         return (rondaActual % 2 != 0) ? nombreJugador2 : nombreJugador1;
     }
 
+    public void registrarResultadoRonda(boolean adivinadorGano) {
+        boolean jugador2Adivina = (rondaActual % 2 != 0);
+        if (adivinadorGano) {
+            if (jugador2Adivina) {
+                puntosJugador2++;
+            } else {
+                puntosJugador1++;
+            }
+        } else {
+            if (jugador2Adivina) {
+                puntosJugador1++;
+            } else {
+                puntosJugador2++;
+            }
+        }
+        rondaActual++;
+    }
+
+    public boolean haTerminadoCompeticion() {
+        return puntosJugador1 >= VICTORIAS_PARA_GANAR
+            || puntosJugador2 >= VICTORIAS_PARA_GANAR
+            || rondaActual > MAX_RONDAS;
+    }
+
+    public String getMarcador() {
+        return nombreJugador1 + " " + puntosJugador1 + " - " + puntosJugador2 + " " + nombreJugador2;
+    }
+
+    public String getGanadorFinal() {
+        if (puntosJugador1 > puntosJugador2) {
+            return nombreJugador1;
+        } else if (puntosJugador2 > puntosJugador1) {
+            return nombreJugador2;
+        }
+        return "Empate";
+    }
+
     public int getRondaActual() {
         return rondaActual;
-    }
-
-    public int getPuntosJugador1() {
-        return puntosJugador1;
-    }
-
-    public int getPuntosJugador2() {
-        return puntosJugador2;
-    }
-
-    public String getNombreJugador1() {
-        return nombreJugador1;
-    }
-
-    public String getNombreJugador2() {
-        return nombreJugador2;
     }
 }
