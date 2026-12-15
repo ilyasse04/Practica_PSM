@@ -1,3 +1,4 @@
+import java.io.Console;
 import java.util.Scanner;
 
 public class Main {
@@ -19,7 +20,7 @@ public class Main {
                     jugarPartida(scanner, juego, "Jugador");
                     break;
                 case "2":
-                    System.out.println("Modo dos jugadores en construccion...");
+                    iniciarDosJugadores(scanner);
                     break;
                 case "3":
                     salir = true;
@@ -31,6 +32,40 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static void iniciarDosJugadores(Scanner scanner) {
+        System.out.print("Nombre del Jugador 1: ");
+        String j1 = scanner.nextLine();
+        System.out.print("Nombre del Jugador 2: ");
+        String j2 = scanner.nextLine();
+
+        ModoDosJugadores competicion = new ModoDosJugadores(j1, j2);
+        String palabra = pedirPalabraSecreta(scanner, competicion.getNombreProponente());
+        JuegoAhorcado juego = new JuegoAhorcado(palabra);
+        jugarPartida(scanner, juego, competicion.getNombreAdivinador());
+    }
+
+    private static String pedirPalabraSecreta(Scanner scanner, String nombreProponente) {
+        Console console = System.console();
+        while (true) {
+            String palabra;
+            if (console != null) {
+                char[] oculta = console.readPassword("%s, escribe la palabra secreta (oculta): ", nombreProponente);
+                palabra = (oculta == null) ? "" : new String(oculta).trim();
+            } else {
+                System.out.print(nombreProponente + ", escribe la palabra secreta: ");
+                palabra = scanner.nextLine().trim();
+                for (int i = 0; i < 40; i++) {
+                    System.out.println();
+                }
+            }
+
+            if (palabra.length() >= 2 && palabra.matches("[a-zA-Z]+")) {
+                return palabra.toUpperCase();
+            }
+            System.out.println("Palabra no valida. Usa solo letras sin espacios (minimo 2 letras).");
+        }
     }
 
     public static boolean jugarPartida(Scanner scanner, JuegoAhorcado juego, String nombreAdivinador) {
