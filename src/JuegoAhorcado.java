@@ -22,20 +22,39 @@ public class JuegoAhorcado {
     private final char[] progreso;
     private int intentosFallidos;
     private final StringBuilder letrasFalladas;
+    private final StringBuilder letrasProbadas;
 
     public JuegoAhorcado() {
-        Random random = new Random();
-        this.palabraSecreta = PALABRAS[random.nextInt(PALABRAS.length)];
+        this(seleccionarPalabraAleatoria());
+    }
+
+    public JuegoAhorcado(String palabraPersonalizada) {
+        this.palabraSecreta = palabraPersonalizada.trim().toUpperCase();
         this.progreso = new char[this.palabraSecreta.length()];
         for (int i = 0; i < this.progreso.length; i++) {
             this.progreso[i] = '_';
         }
         this.intentosFallidos = 0;
         this.letrasFalladas = new StringBuilder();
+        this.letrasProbadas = new StringBuilder();
+    }
+
+    private static String seleccionarPalabraAleatoria() {
+        Random random = new Random();
+        return PALABRAS[random.nextInt(PALABRAS.length)];
+    }
+
+    public boolean yaFueProbada(char letra) {
+        char letraMayus = Character.toUpperCase(letra);
+        return letrasProbadas.indexOf(String.valueOf(letraMayus)) != -1;
     }
 
     public boolean intentarLetra(char letra) {
         char letraMayus = Character.toUpperCase(letra);
+        if (!yaFueProbada(letraMayus)) {
+            letrasProbadas.append(letraMayus);
+        }
+
         boolean acierto = false;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letraMayus) {
