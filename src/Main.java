@@ -41,9 +41,18 @@ public class Main {
         String j2 = scanner.nextLine();
 
         ModoDosJugadores competicion = new ModoDosJugadores(j1, j2);
-        String palabra = pedirPalabraSecreta(scanner, competicion.getNombreProponente());
-        JuegoAhorcado juego = new JuegoAhorcado(palabra);
-        jugarPartida(scanner, juego, competicion.getNombreAdivinador());
+
+        while (!competicion.haTerminadoCompeticion()) {
+            System.out.println("\n--- RONDA " + competicion.getRondaActual() + " de " + ModoDosJugadores.MAX_RONDAS + " ---");
+            System.out.println("Marcador: " + competicion.getMarcador());
+            System.out.println("Propone palabra: " + competicion.getNombreProponente() + " | Adivina: " + competicion.getNombreAdivinador());
+
+            String palabra = pedirPalabraSecreta(scanner, competicion.getNombreProponente());
+            JuegoAhorcado juego = new JuegoAhorcado(palabra);
+            boolean adivinadorGano = jugarPartida(scanner, juego, competicion.getNombreAdivinador());
+            competicion.registrarResultadoRonda(adivinadorGano);
+            System.out.println("Marcador tras la ronda: " + competicion.getMarcador());
+        }
     }
 
     private static String pedirPalabraSecreta(Scanner scanner, String nombreProponente) {
