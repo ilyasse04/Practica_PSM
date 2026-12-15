@@ -53,6 +53,12 @@ public class Main {
             competicion.registrarResultadoRonda(adivinadorGano);
             System.out.println("Marcador tras la ronda: " + competicion.getMarcador());
         }
+
+        System.out.println("\n========================================");
+        System.out.println("FIN DE LA COMPETICION (MEJOR DE 5)");
+        System.out.println("Marcador final: " + competicion.getMarcador());
+        System.out.println("CAMPEON: " + competicion.getGanadorFinal());
+        System.out.println("========================================");
     }
 
     private static String pedirPalabraSecreta(Scanner scanner, String nombreProponente) {
